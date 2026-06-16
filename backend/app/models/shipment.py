@@ -44,12 +44,8 @@ class ShipmentPriority(str, enum.Enum):
     critical = "critical"
 
 
-class TransportMode(str, enum.Enum):
-    sea = "sea"
-    air = "air"
-    road = "road"
-    rail = "rail"
-    multimodal = "multimodal"
+# TransportMode is defined in master.py — import it here to keep backward compat
+from app.models.master import TransportMode  # noqa: E402
 
 
 class GoodsStatus(str, enum.Enum):
@@ -190,7 +186,7 @@ class Shipment(Base):
     )
     documents: Mapped[List["Document"]] = relationship("Document", back_populates="shipment")
     invoices: Mapped[List["Invoice"]] = relationship("Invoice", back_populates="shipment")
-    exceptions: Mapped[List["Exception"]] = relationship("Exception", back_populates="shipment")
+    exceptions: Mapped[List["LogisticException"]] = relationship("LogisticException", back_populates="shipment")
 
 
 class Goods(Base):
@@ -336,7 +332,7 @@ class Invoice(Base):
     shipment: Mapped["Shipment"] = relationship("Shipment", back_populates="invoices")
 
 
-class Exception(Base):
+class LogisticException(Base):
     __tablename__ = "exceptions"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
@@ -367,7 +363,7 @@ class Exception(Base):
         onupdate=lambda: datetime.now(timezone.utc),
     )
 
-    shipment: Mapped[Optional["Shipment"]] = relationship("Shipment", back_populates="exceptions")
+    shipment: Mapped[Optional["Shipment"]] = relationship("Shipment", back_populates="exceptions")  # noqa
 
 
 class Notification(Base):
@@ -386,5 +382,3 @@ class Notification(Base):
     )
 
 
-# Deferred imports to avoid circular refs
-from app.models.master import Customer, Country, Region, Vessel  # noqa: E402, F401
