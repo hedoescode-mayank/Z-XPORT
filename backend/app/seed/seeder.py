@@ -12,7 +12,7 @@ from app.core.security import hash_password
 from app.models.user import User, Role
 from app.models.master import Region, Country, Warehouse, Port, Route, Employee, Customer, Vessel, Vehicle
 from app.models.shipment import (
-    Shipment, Goods, Container, ShipmentEvent, Invoice, Exception as ShipmentException,
+    Shipment, Goods, Container, ShipmentEvent, Invoice, LogisticException as ShipmentException,
     ShipmentStage, ShipmentStatus, ShipmentPriority, TransportMode,
     GoodsStatus, ContainerStatus, ContainerType,
     InvoiceStatus, ExceptionSeverity, ExceptionCategory, ExceptionStatus,

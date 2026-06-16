@@ -6,7 +6,7 @@ from sqlalchemy import select, func
 from app.core.database import get_db
 from app.core.dependencies import get_current_user, RequireAdmin, RequireStaff
 from app.models.user import User
-from app.models.shipment import Shipment, ShipmentEvent, Goods, Container, Exception as ShipmentException
+from app.models.shipment import Shipment, ShipmentEvent, Goods, Container, LogisticException as ShipmentException
 from app.schemas.shipment import (
     ShipmentCreate, ShipmentUpdate, ShipmentResponse, ShipmentDetailResponse,
     ShipmentEventResponse, StageAdvanceRequest,

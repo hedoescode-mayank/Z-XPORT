@@ -6,7 +6,7 @@ from sqlalchemy import select, func
 from app.core.database import get_db
 from app.core.dependencies import get_current_user, RequireStaff
 from app.models.user import User
-from app.models.shipment import Exception as ShipmentException, ExceptionStatus
+from app.models.shipment import LogisticException as ShipmentException, ExceptionStatus
 from app.schemas.shipment import ExceptionCreate, ExceptionUpdate, ExceptionResponse
 from app.services.shipment_service import generate_exception_number
 from datetime import datetime, timezone
