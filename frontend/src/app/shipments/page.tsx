@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { shipmentsApi } from '@/lib/api';
+import { Shipment } from '@/types';
 import { clsx } from 'clsx';
 import { format } from 'date-fns';
 import { Search, Filter, Plus, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -21,7 +22,7 @@ const MODE_ICONS: Record<string, string> = {
 };
 
 export default function ShipmentsPage() {
-  const [shipments, setShipments] = useState<any[]>([]);
+  const [shipments, setShipments] = useState<Shipment[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
