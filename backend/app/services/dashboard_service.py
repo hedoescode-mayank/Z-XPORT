@@ -1,11 +1,11 @@
 from datetime import datetime, timezone, timedelta
-from typing import List
+from typing import List, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_, case, extract
 
 from app.models.shipment import (
     Shipment, ShipmentStage, ShipmentStatus, Container, ContainerStatus,
-    Exception as ShipmentException, ExceptionStatus, ExceptionSeverity,
+    LogisticException as ShipmentException, ExceptionStatus, ExceptionSeverity,
     Goods, Invoice, InvoiceStatus
 )
 from app.models.master import Warehouse, Customer, Employee, Vessel, Vehicle

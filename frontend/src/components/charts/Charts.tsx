@@ -120,6 +120,7 @@ export function ZDonutChart({ data, height = 200, innerRadius = 50 }: DonutChart
 
 // ---- Progress Bar ----
 interface ProgressBarProps {
+  key?: any;
   label: string;
   value: number;
   max?: number;

@@ -41,5 +41,3 @@ class RefreshToken(Base):
 
     user: Mapped["User"] = relationship("User", back_populates="refresh_tokens")
 
-
-from app.models.user import User  # noqa: E402, F401

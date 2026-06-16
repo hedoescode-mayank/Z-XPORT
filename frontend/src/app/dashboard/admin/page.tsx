@@ -30,12 +30,12 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
-  const stageDonutData = (data?.shipments_by_stage || []).map(s => ({
+  const stageDonutData = (data?.shipments_by_stage || []).map((s: { stage: string; count: number }) => ({
     name: s.stage.replace(/_/g, ' '),
     value: s.count,
   }));
 
-  const modeDonutData = (data?.shipments_by_mode || []).map(s => ({
+  const modeDonutData = (data?.shipments_by_mode || []).map((s: { mode: string; count: number }) => ({
     name: s.mode.toUpperCase(),
     value: s.count,
   }));
@@ -126,7 +126,7 @@ export default function AdminDashboard() {
           <h3 className="text-sm font-semibold text-white mb-1">Shipments by Stage</h3>
           <p className="text-xs text-surface-500 mb-4">All active shipments breakdown</p>
           <ZBarChart
-            data={(data?.shipments_by_stage || []).map(s => ({
+            data={(data?.shipments_by_stage || []).map((s: { stage: string; count: number }) => ({
               stage: s.stage.replace(/_/g, ' ').slice(0, 15),
               count: s.count,
             }))}
@@ -147,7 +147,7 @@ export default function AdminDashboard() {
               { name: 'Singapore Hub', percent: 81 },
               { name: 'Dubai Logistics', percent: 70 },
               { name: 'Hamburg WH', percent: 70 },
-            ]).map((wh, i) => (
+            ]).map((wh: { name: string; percent: number }, i: number) => (
               <ProgressBar
                 key={i}
                 label={wh.name}

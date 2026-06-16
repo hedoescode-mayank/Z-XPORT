@@ -72,6 +72,8 @@ async def websocket_updates(websocket: WebSocket):
     """Real-time update stream. Send Authorization header token as first message."""
     # Accept connection first, then wait for auth token
     await websocket.accept()
+    user_id = 0
+    role = "unknown"
     try:
         auth_msg = await websocket.receive_text()
         payload = decode_token(auth_msg)
@@ -100,4 +102,4 @@ async def websocket_updates(websocket: WebSocket):
                 await websocket.send_text('{"type": "pong"}')
 
     except WebSocketDisconnect:
-        manager.disconnect(websocket, user_id if 'user_id' in dir() else 0, role if 'role' in dir() else "unknown")
+        manager.disconnect(websocket, user_id, role)

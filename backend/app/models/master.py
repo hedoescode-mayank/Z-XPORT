@@ -265,5 +265,3 @@ class Vehicle(Base):
     region: Mapped[Optional["Region"]] = relationship("Region")
 
 
-# Forward reference needed for Vessel/Container
-from app.models.shipment import Shipment, Container  # noqa: E402, F401

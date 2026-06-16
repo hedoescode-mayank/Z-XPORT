@@ -24,6 +24,10 @@ const MODE_ICON: Record<string, string> = {
   sea: '🛳️', air: '✈️', road: '🚛', rail: '🚂', multimodal: '🔀',
 };
 
+const PRIORITY_COLOR: Record<string, string> = {
+  low: 'text-slate-400', normal: 'text-blue-400', high: 'text-amber-400', critical: 'text-rose-400'
+};
+
 export default function ShipmentDetailPage() {
   const { id } = useParams() as { id: string };
   const [shipment, setShipment] = useState<any>(null);
@@ -111,7 +115,7 @@ export default function ShipmentDetailPage() {
         <div className="glass-card p-4">
           <p className="text-xs text-surface-500 mb-1">Priority</p>
           <span className={clsx('text-sm font-medium capitalize',
-            { low: 'text-slate-400', normal: 'text-blue-400', high: 'text-amber-400', critical: 'text-rose-400' }[shipment.priority]
+            PRIORITY_COLOR[shipment.priority as string] || 'text-slate-400'
           )}>
             {shipment.priority}
           </span>

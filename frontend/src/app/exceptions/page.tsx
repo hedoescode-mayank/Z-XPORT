@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { exceptionsApi } from '@/lib/api';
+import { ShipmentException } from '@/types';
 import { clsx } from 'clsx';
 import { format } from 'date-fns';
 import { AlertTriangle, Search, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -21,7 +22,7 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 export default function ExceptionsPage() {
-  const [exceptions, setExceptions] = useState<any[]>([]);
+  const [exceptions, setExceptions] = useState<ShipmentException[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
