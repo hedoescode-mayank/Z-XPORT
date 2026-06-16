@@ -6,7 +6,7 @@ from fastapi import HTTPException, status
 
 from app.models.shipment import (
     Shipment, ShipmentEvent, ShipmentStage, ShipmentStatus,
-    Goods, Container, Exception as ShipmentException,
+    Goods, Container, LogisticException as ShipmentException,
     ExceptionSeverity, ExceptionCategory, ExceptionStatus
 )
 from app.models.user import User
