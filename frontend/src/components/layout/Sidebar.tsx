@@ -6,7 +6,7 @@ import { UserRole } from '@/types';
 import {
   LayoutDashboard, Ship, Package, Container, AlertTriangle,
   FileText, Building2, Users, Globe, Truck, BarChart3,
-  Settings, LogOut, ChevronRight, Bell
+  Settings, LogOut, ChevronRight, Bell, Play
 } from 'lucide-react';
 
 interface NavItem {
@@ -23,6 +23,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Warehouse',       href: '/dashboard/warehouse',  icon: Building2,       roles: ['super_admin', 'admin', 'warehouse_manager'] },
   { label: 'Regional',        href: '/dashboard/regional',   icon: Globe,           roles: ['super_admin', 'admin', 'regional_manager', 'country_admin'] },
   { label: 'My Dashboard',    href: '/dashboard/customer',   icon: LayoutDashboard, roles: ['customer'] },
+  { label: 'Simulation Link', href: '/simulate',             icon: Play },
   { label: 'Shipments',       href: '/shipments',            icon: Ship },
   { label: 'Containers',      href: '/containers',           icon: Container,       roles: ['super_admin', 'admin', 'operations_manager', 'transport_manager'] },
   { label: 'Exceptions',      href: '/exceptions',           icon: AlertTriangle,   roles: ['super_admin', 'admin', 'operations_manager', 'support_agent'] },
