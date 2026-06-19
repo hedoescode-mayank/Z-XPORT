@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.cdnfonts.com/css/mona-sans");
 
 @tailwind base;
 @tailwind components;
@@ -125,4 +126,239 @@ body {
 }
 .btn-danger {
   @apply px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium rounded-lg transition-colors duration-200;
+}
+
+/* Glassmorphic Card Styles from Fabian Albert Pin Design */
+.glass-wobble-container {
+    font-family: "Mona-Sans", "Mona Sans", system-ui, sans-serif;
+}
+
+.design-smarter-card {
+    position: relative;
+    width: 320px;
+    height: 500px;
+    border-radius: 16px;
+    background: linear-gradient(
+        180deg,
+        rgba(41, 41, 41, 0.65) 0%,
+        rgba(25, 25, 25, 0.8) 50%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 
+        inset 0 2px 2px 0 rgba(231, 196, 160, 0.4),
+        inset 0 -2px 2px 0 rgba(0, 0, 0, 0.2),
+        0 12px 40px rgba(0, 0, 0, 0.5);
+    color: #ccc;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    padding: 24px;
+    padding-right: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease;
+}
+
+.design-smarter-card h2, .design-smarter-card p {
+    margin: 8px 0;
+}
+
+.design-smarter-card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.design-smarter-card p {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #aaaaaa;
+    line-height: 1.4;
+}
+
+.design-smarter-card .btn-get-started {
+    width: fit-content;
+    border-radius: 100px;
+    padding: 10px 36px;
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.2), 
+        inset 120px 0 100px -100px rgba(0, 0, 0, 0.8), 
+        0 0 0 0 rgba(255, 255, 255, 0.06);
+    transition: all 0.4s ease-in-out;
+    cursor: pointer;
+}
+
+.design-smarter-card .btn-get-started:hover {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.3), 
+        inset 200px 0px 100px -100px rgba(0, 0, 0, 0.6), 
+        -4px 0 12px 2px rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.design-smarter-card img.figma-graphic {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+    width: 80%;
+    margin: auto;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+    transition: transform 0.5s ease;
+}
+
+.glass-accents {
+    user-select: none;
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20%;
+    width: 100%;
+    height: 100%;
+}
+
+.glass-accents .acc-card {
+    width: 330px;
+    height: 500px;
+    background: rgba(238, 238, 238, 0.03);
+    opacity: 0.8;
+    z-index: -1;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20%;
+    margin: auto;
+    border-radius: 16px;
+    box-shadow: 
+        inset 0 2px 2px 0 rgba(224, 201, 178, 0.2),
+        inset 0 -2px 2px 0 rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: all 0.1s linear;
+    transform-origin: 20% 80%;
+}
+
+.glass-accents .acc-card:nth-child(1) {
+    animation: wobble 18s ease-in-out infinite;
+}
+
+.glass-accents .acc-card:nth-child(2) {
+    animation: wobble 22s ease-in-out -6s infinite reverse;
+}
+
+.glass-accents .acc-card:nth-child(3) {
+    animation: wobble 26s ease-in-out -18s infinite;
+}
+
+.glass-accents .light {
+    --bgref: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg id='Layer_1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 487 487'%3E%3Ccircle cx='243' cy='243.5' r='233' style='fill:none; opacity:.1; stroke:%23aaa; stroke-linecap:round; stroke-miterlimit:10; stroke-width:18px;'/%3E%3Ccircle cx='243.5' cy='243.5' r='243' style='fill:none; stroke:%23111; stroke-linecap:round; stroke-miterlimit:10;'/%3E%3Ccircle cx='243' cy='243.5' r='222' style='fill:none; stroke:%23111; stroke-linecap:round; stroke-miterlimit:10;'/%3E%3Cpath d='m10,243.5C10,114.82,114.32,10.5,243,10.5' style='fill:none; stroke:%23ddd; stroke-linecap:round; stroke-miterlimit:10; stroke-width:18px;'/%3E%3C/svg%3E");
+    position: absolute;
+    left: 0;
+    right: calc(0% + 300px); 
+    top: 264px;
+    margin: auto;
+    width: 164px;
+    height: 164px;
+    z-index: -2;
+    background-image: var(--bgref);
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: rotate360 22s linear infinite;
+}
+
+.glass-accents .light::before, .glass-accents .light::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    background-image: var(--bgref);
+    background-size: contain;
+    background-repeat: no-repeat;
+    filter: blur(3px);
+    transform: scale(1.01);
+}
+
+.glass-accents .light::after {
+    filter: blur(8px);
+}
+
+.glass-accents .light.sm {
+    width: 100px;
+    height: 100px;
+    left: calc(0% + 300px);
+    right: 0;
+    top: 142px;
+    bottom: 0;
+    animation: rotate360 18s linear -10s infinite;
+}
+
+.glass-accents .top-light {
+    position: absolute;
+    left: 0;
+    right: 0; 
+    top: -42px;
+    margin: auto;
+    width: 284px;
+    height: 6px;
+    border-radius: 10px;
+    background: #fffef9;
+    box-shadow: 
+        0 0px 1px 1px #ffc78e,
+        0 1px 2px 1px rgba(255, 148, 41, 0.46),
+        0 2px 6px 1px rgba(233, 139, 45, 0.46),
+        0 4px 12px 0px rgba(255, 158, 61, 0.6),
+        0 12px 20px 12px rgba(255, 128, 0, 0.26);
+}
+
+@keyframes rotate360 { to { transform: rotate(360deg); } }
+@keyframes wobble {
+    0% {
+        transform: translateX(10px) translateY(20px) rotate(-3deg) scale(1);
+    }
+    20% {
+        transform: translateX(-44px) translateY(-8px) rotate(6deg) scale(1.02);
+    }
+    60% {
+        transform: translateX(32px) translateY(18px) rotate(-8deg) scale(1);
+    }
+    80% {
+        transform: translateX(-42px) translateY(-22px) rotate(12deg) scale(0.94);
+    }
+    100% {
+        transform: translateX(10px) translateY(20px) rotate(-3deg) scale(1);
+    }
+}
+
+@media screen and ( max-height: 600px ){
+    .design-smarter-card {
+        height: auto !important;
+        min-height: 250px;
+    }
+    .design-smarter-card img.figma-graphic { display: none; }
+    .glass-accents .acc-card {
+        height: 180px !important; 
+    }
+    .design-smarter-card, .glass-accents { top: 30%; }
+    .glass-accents .light { 
+        top: 124px; bottom: 0;
+    }
+    .glass-accents .light.sm { top: 42px; }
 }
