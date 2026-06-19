@@ -86,69 +86,88 @@ export default function PublicHomePage() {
       />
 
       {/* ========== PARALLAX BACKGROUND HUD LAYERS ========== */}
-      {/* Layer 1 — Large logo, slow drift, center */}
+      {/* Layer 1 — Futuristic Holographic Globe Route Map, slow drift */}
       <motion.div
         className="fixed inset-0 z-0 pointer-events-none flex items-center justify-center"
         style={{ y: bgY1, scale: bgScale1, opacity: bgOpacity1, rotate: bgRotate1 }}
       >
-        <div className="relative p-10 border border-[#e31b23]/25 bg-[#e31b23]/5 rounded-2xl backdrop-blur-sm shadow-[0_0_60px_rgba(227,27,35,0.18)] max-w-[90vw] w-[1100px] select-none filter drop-shadow-[0_0_40px_rgba(227,27,35,0.3)]">
-          {/* Tech HUD corners */}
-          <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#e31b23]/80" />
-          <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#e31b23]/80" />
-          <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#e31b23]/80" />
-          <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#e31b23]/80" />
-          
-          <div className="absolute top-2 left-8 text-[9px] font-mono text-[#e31b23]/60 tracking-wider">
-            SYSTEM_ID: CORE_CONTROLLER // LAT_19.076_LON_72.877
-          </div>
-          <div className="absolute bottom-2 right-8 text-[9px] font-mono text-[#e31b23]/60 tracking-wider">
-            STATUS: ACTIVE // SCANNING...
-          </div>
-          
-          <div className="p-4 flex items-center justify-center">
-            <Image src="/zxport-logo.png" alt="" width={1000} height={333} className="w-full h-auto select-none" draggable={false} />
-          </div>
+        <div className="relative w-[1000px] h-[1000px] select-none opacity-40">
+          <svg className="w-full h-full text-[#e31b23]/10" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="500" cy="500" r="400" stroke="currentColor" strokeWidth="1" strokeDasharray="5 5" />
+            <circle cx="500" cy="500" r="300" stroke="currentColor" strokeWidth="0.8" />
+            <circle cx="500" cy="500" r="200" stroke="currentColor" strokeWidth="1.5" strokeDasharray="10 15" />
+            <ellipse cx="500" cy="500" rx="400" ry="120" stroke="currentColor" strokeWidth="1" />
+            <ellipse cx="500" cy="500" rx="120" ry="400" stroke="currentColor" strokeWidth="1" />
+            
+            {/* Connection nodes and arcs */}
+            <path d="M200 500 Q350 300 500 500 T800 500" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
+            <path d="M300 300 Q500 100 700 300" stroke="url(#bgGridGrad)" strokeWidth="2" />
+            <path d="M300 700 Q500 900 700 700" stroke="currentColor" strokeWidth="1" />
+
+            <circle cx="200" cy="500" r="6" fill="#e31b23" opacity="0.8" />
+            <circle cx="500" cy="500" r="8" fill="#ff9e3d" opacity="0.8" />
+            <circle cx="800" cy="500" r="6" fill="#e31b23" opacity="0.8" />
+            <circle cx="300" cy="300" r="4" fill="#fff" />
+            <circle cx="700" cy="300" r="4" fill="#fff" />
+
+            <defs>
+              <linearGradient id="bgGridGrad" x1="300" y1="300" x2="700" y2="300" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#e31b23" />
+                <stop offset="50%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#ff9e3d" />
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
       </motion.div>
 
-      {/* Layer 2 — Medium logo, medium drift, offset top-right */}
+      {/* Layer 2 — Compass Ring telemetry widget, medium drift */}
       <motion.div
-        className="fixed inset-0 z-0 pointer-events-none flex items-start justify-end pt-[20vh] pr-[6vw]"
+        className="fixed inset-0 z-0 pointer-events-none flex items-start justify-end pt-[15vh] pr-[5vw]"
         style={{ y: bgY2, scale: bgScale2, opacity: bgOpacity2, rotate: bgRotate2 }}
       >
-        <div className="relative p-6 border border-[#e31b23]/20 bg-[#e31b23]/4 rounded-xl backdrop-blur-sm shadow-[0_0_40px_rgba(227,27,35,0.12)] max-w-[50vw] w-[600px] select-none filter drop-shadow-[0_0_30px_rgba(227,27,35,0.2)]">
-          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#e31b23]/60" />
-          <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#e31b23]/60" />
-          <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#e31b23]/60" />
-          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#e31b23]/60" />
-          
-          <div className="absolute top-1 left-6 text-[8px] font-mono text-[#e31b23]/50 tracking-wider">
-            NODE: DISPATCH_NODE_02 // SYSTEM_ONLINE
-          </div>
-          
-          <div className="p-2 flex items-center justify-center">
-            <Image src="/zxport-logo.png" alt="" width={600} height={200} className="w-full h-auto select-none" draggable={false} />
-          </div>
+        <div className="relative w-[360px] h-[360px] select-none opacity-30">
+          <svg className="w-full h-full text-[#e31b23]/20" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" stroke="currentColor" strokeWidth="1" strokeDasharray="4 8" />
+            <circle cx="100" cy="100" r="70" stroke="currentColor" strokeWidth="0.5" />
+            <circle cx="100" cy="100" r="60" stroke="currentColor" strokeWidth="2" strokeDasharray="40 10 5 10" />
+            <line x1="100" y1="10" x2="100" y2="190" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="10" y1="100" x2="190" y2="100" stroke="currentColor" strokeWidth="0.5" />
+            {/* Tech Telemetry markings */}
+            <text x="105" y="25" fill="currentColor" fontSize="6" fontFamily="monospace">N 00.0°</text>
+            <text x="165" y="105" fill="currentColor" fontSize="6" fontFamily="monospace">E 90.0°</text>
+            <text x="105" y="185" fill="currentColor" fontSize="6" fontFamily="monospace">S 180.0°</text>
+            <text x="15" y="105" fill="currentColor" fontSize="6" fontFamily="monospace">W 270.0°</text>
+          </svg>
         </div>
       </motion.div>
 
-      {/* Layer 3 — Small logo, fastest drift, bottom-left */}
+      {/* Layer 3 — Glassmorphic Telemetry Hud Card, fastest drift */}
       <motion.div
-        className="fixed inset-0 z-0 pointer-events-none flex items-end justify-start pb-[8vh] pl-[6vw]"
+        className="fixed inset-0 z-0 pointer-events-none flex items-end justify-start pb-[10vh] pl-[8vw]"
         style={{ y: bgY3, scale: bgScale3, opacity: bgOpacity3, rotate: bgRotate3 }}
       >
-        <div className="relative p-4 border border-[#e31b23]/15 bg-[#e31b23]/3 rounded-lg backdrop-blur-sm shadow-[0_0_30px_rgba(227,27,35,0.1)] max-w-[35vw] w-[400px] select-none filter drop-shadow-[0_0_20px_rgba(227,27,35,0.15)]">
-          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#e31b23]/50" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#e31b23]/50" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#e31b23]/50" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#e31b23]/50" />
-          
-          <div className="absolute top-1 left-5 text-[7px] font-mono text-[#e31b23]/40 tracking-wider">
-            SUB_SYS: FLEET_SIM // PARALLAX_OFFSET
+        <div className="p-5 border border-[#e31b23]/20 bg-[#0e1017]/80 backdrop-blur-md rounded-xl shadow-[0_0_30px_rgba(227,27,35,0.08)] max-w-[280px] w-full select-none text-left">
+          <div className="flex items-center justify-between mb-3 border-b border-[#1f2833] pb-2">
+            <span className="text-[10px] font-mono text-[#e31b23] tracking-widest font-bold">SYSTEM CORE METRIC</span>
+            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           </div>
-          
-          <div className="p-1 flex items-center justify-center">
-            <Image src="/zxport-logo.png" alt="" width={400} height={133} className="w-full h-auto select-none" draggable={false} />
+          <div className="space-y-2">
+            <div className="flex justify-between text-[11px]">
+              <span className="text-[#8f94a6] font-mono">ON-TIME DELIVERY</span>
+              <span className="text-white font-mono font-bold">98.4%</span>
+            </div>
+            <div className="w-full bg-[#1f2833] h-1 rounded-full overflow-hidden">
+              <div className="bg-[#e31b23] h-full w-[98.4%]" />
+            </div>
+            <div className="flex justify-between text-[11px] pt-1">
+              <span className="text-[#8f94a6] font-mono">ACTIVE VESSELS</span>
+              <span className="text-white font-mono font-bold">142 / 150</span>
+            </div>
+            <div className="flex justify-between text-[11px]">
+              <span className="text-[#8f94a6] font-mono">SYS_LATENCY</span>
+              <span className="text-emerald-400 font-mono font-bold">14ms</span>
+            </div>
           </div>
         </div>
       </motion.div>
@@ -355,45 +374,122 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* Benefits Section */}
+      {/* Benefits Section with Illustration */}
       <section className="py-24 max-w-7xl mx-auto px-6">
-        <div className="space-y-12">
-          <div className="text-center md:text-left space-y-2">
-            <h2 className="text-3xl font-bold text-white">End-to-End Supply Chain Visibility</h2>
-            <p className="text-[#8f94a6]">Everything you need to manage global logistics operations from a single platform</p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Benefit List */}
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-bold text-white">End-to-End Supply Chain Visibility</h2>
+              <p className="text-[#8f94a6]">Everything you need to manage global logistics operations from a single platform</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {[
+                {
+                  title: 'Real-Time Tracking',
+                  desc: 'Track shipments across 17 stages with live status updates and automated notifications.'
+                },
+                {
+                  title: 'Exception Management',
+                  desc: 'Proactively identify and resolve delays, damages, and customs issues before they escalate.'
+                },
+                {
+                  title: 'Fleet & Dispatch',
+                  desc: 'Manage vehicles, vessels, and dispatch operations with intelligent route optimization.'
+                },
+                {
+                  title: 'Finance & Invoicing',
+                  desc: 'Automated invoicing, payment tracking, and financial reporting across all operations.'
+                }
+              ].map((b, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="space-y-2 p-4 border-l-2 border-[#e31b23]/20 hover:border-[#e31b23] transition-colors"
+                >
+                  <h3 className="text-base font-bold text-white">{b.title}</h3>
+                  <p className="text-sm text-[#8f94a6] leading-relaxed">{b.desc}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: 'Real-Time Tracking',
-                desc: 'Track shipments across 17 stages with live status updates and automated notifications.'
-              },
-              {
-                title: 'Exception Management',
-                desc: 'Proactively identify and resolve delays, damages, and customs issues before they escalate.'
-              },
-              {
-                title: 'Fleet & Dispatch',
-                desc: 'Manage vehicles, vessels, and dispatch operations with intelligent route optimization.'
-              },
-              {
-                title: 'Finance & Invoicing',
-                desc: 'Automated invoicing, payment tracking, and financial reporting across all operations.'
-              }
-            ].map((b, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="space-y-3 p-4 border-l-2 border-[#e31b23]/20 hover:border-[#e31b23] transition-colors"
-              >
-                <h3 className="text-base font-bold text-white">{b.title}</h3>
-                <p className="text-sm text-[#8f94a6] leading-relaxed">{b.desc}</p>
-              </motion.div>
-            ))}
+          {/* Right Image Side */}
+          <div className="lg:col-span-6 relative">
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#ff9e3d]/20 to-transparent blur-lg opacity-30" />
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1f2833]/80 shadow-2xl">
+              <Image
+                src="/shipment-illustration.png"
+                alt="Z-XPORT Global Sea and Air Shipment Logistics"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10]/80 via-transparent to-transparent" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Unified Console Dashboard Mockup Section */}
+      <section className="py-24 max-w-7xl mx-auto px-6 border-t border-[#1f2833]/40">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left info column */}
+          <div className="lg:col-span-5 space-y-6">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#e31b23]">Unified Console</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+              One Control Center.<br />
+              Infinite Scale.
+            </h2>
+            <p className="text-[#8f94a6] text-base leading-relaxed">
+              Z-XPORT simplifies complex supply chain logistics by centralizing dispatch, tracking, billing, and customs clearings into a single dashboard. 
+            </p>
+            <div className="space-y-4 pt-2">
+              {[
+                { title: 'Interactive Routing Maps', desc: 'Watch freight and truck routes update with live weather and transit telemetry.' },
+                { title: 'Multi-Warehouse Barcoding', desc: 'Scan and log packages instantly into local inventory databases.' },
+                { title: 'Biometric Tamper Protection', desc: 'Receive immediate alerts if freight lock integrity is compromised.' }
+              ].map((item, i) => (
+                <div key={i} className="flex gap-4">
+                  <div className="w-5 h-5 rounded-full bg-[#e31b23]/10 text-[#e31b23] flex items-center justify-center text-xs font-bold font-mono mt-1">✓</div>
+                  <div>
+                    <h4 className="text-white font-bold text-sm">{item.title}</h4>
+                    <p className="text-[#8f94a6] text-xs mt-0.5">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right browser-frame image column */}
+          <div className="lg:col-span-7 w-full relative">
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#e31b23]/40 to-transparent blur-lg opacity-40" />
+            <div className="relative bg-[#0e1017] border border-[#1f2833] rounded-2xl overflow-hidden shadow-2xl">
+              {/* Browser Header Bar */}
+              <div className="bg-[#0b0c10] border-b border-[#1f2833] px-4 py-3 flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+                  <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+                  <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                </div>
+                <div className="bg-[#1f2833]/40 rounded px-3 py-1 text-[10px] font-mono text-[#8f94a6] mx-auto w-1/2 text-center select-none truncate">
+                  console.zxport.com/dashboard
+                </div>
+              </div>
+              
+              {/* Dashboard Preview Image */}
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/ui-dashboard-preview.png"
+                  alt="Z-XPORT Dashboard Preview"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
