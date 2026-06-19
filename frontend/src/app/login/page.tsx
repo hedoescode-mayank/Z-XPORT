@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import Image from 'next/image';
+import GlassCard from '@/components/ui/GlassCard';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -32,42 +33,24 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-surface-950 flex">
       {/* Left — branding */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-900 via-brand-800 to-surface-900" />
-        <div className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-        <div className="relative z-10 flex flex-col justify-center px-16 text-white">
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-6">
-              <Image src="/zxport-logo.png" alt="Z-XPORT" width={200} height={63} className="h-14 w-auto" priority />
-            </div>
-            <h1 className="text-4xl font-bold leading-tight mb-4">
-              Enterprise Logistics<br />
-              <span className="text-brand-300">Control Tower</span>
-            </h1>
-            <p className="text-white/70 text-lg leading-relaxed">
-              End-to-end supply chain visibility across freight forwarding, 
-              warehousing, container tracking and multi-country operations.
-            </p>
-          </div>
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-[#0c0d12] flex-col items-center justify-center border-r border-surface-800/40">
+        {/* Ambient Grid overlay */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-25 bg-[linear-gradient(rgba(227,27,35,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(227,27,35,0.02)_1px,transparent_1px)] bg-[size:30px_30px]" />
+        
+        {/* Floating brand logo at the top */}
+        <div className="absolute top-10 left-12 z-20">
+          <Image src="/zxport-logo.png" alt="Z-XPORT" width={180} height={56} className="h-10 w-auto" priority />
+        </div>
 
-          <div className="space-y-4">
-            {[
-              { icon: '📦', text: 'Real-time shipment tracking across 17 stages' },
-              { icon: '🏭', text: 'Multi-warehouse management with live utilization' },
-              { icon: '🛳️', text: 'Container and vessel tracking globally' },
-              { icon: '📊', text: 'Role-based dashboards for every stakeholder' },
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-3 text-white/80">
-                <span className="text-xl">{item.icon}</span>
-                <span className="text-sm">{item.text}</span>
-              </div>
-            ))}
-          </div>
+        {/* Centralized Glassmorphic Logistics Card */}
+        <div className="w-full max-w-lg z-10">
+          <GlassCard
+            title="Enterprise Control Tower"
+            description="Unlock complete visibility across freight forwarding, warehouse utilization, and multi-country logistics."
+            buttonText="Explore Platform"
+            onButtonClick={() => router.push('/products')}
+            className="py-10 min-h-0 scale-90 md:scale-95 lg:scale-100"
+          />
         </div>
       </div>
 
