@@ -74,6 +74,7 @@ export default function GlassCard({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
+        whileTap={{ scale: 0.98 }}
         style={{
           rotateX,
           rotateY,
