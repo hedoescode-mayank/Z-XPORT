@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { UserRole } from '@/types';
@@ -77,14 +78,8 @@ export default function Sidebar() {
   return (
     <aside className="w-64 min-h-screen bg-surface-900 border-r border-surface-800 flex flex-col">
       {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-5 border-b border-surface-800">
-        <div className="w-9 h-9 bg-gradient-to-br from-brand-500 to-brand-700 rounded-xl flex items-center justify-center text-white font-black text-lg shadow-lg shadow-brand-900/30">
-          Z
-        </div>
-        <div>
-          <div className="text-sm font-bold text-white tracking-tight">Z-XPORT</div>
-          <div className="text-xs text-surface-500">Logistics ERP</div>
-        </div>
+      <div className="flex items-center gap-3 px-4 py-5 border-b border-surface-800">
+        <Image src="/zxport-logo.png" alt="Z-XPORT" width={140} height={44} className="h-9 w-auto" priority />
         {/* Live indicator */}
         <div className="ml-auto">
           <div className="live-dot" />

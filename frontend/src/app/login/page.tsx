@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -42,10 +43,7 @@ export default function LoginPage() {
         <div className="relative z-10 flex flex-col justify-center px-16 text-white">
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-white/10 backdrop-blur rounded-xl flex items-center justify-center text-2xl font-black">
-                Z
-              </div>
-              <span className="text-2xl font-bold tracking-tight">Z-XPORT</span>
+              <Image src="/zxport-logo.png" alt="Z-XPORT" width={200} height={63} className="h-14 w-auto" priority />
             </div>
             <h1 className="text-4xl font-bold leading-tight mb-4">
               Enterprise Logistics<br />
@@ -78,8 +76,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-2 mb-8">
-            <div className="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-lg font-black text-white">Z</div>
-            <span className="text-xl font-bold text-white">Z-XPORT</span>
+            <Image src="/zxport-logo.png" alt="Z-XPORT" width={140} height={44} className="h-10 w-auto" priority />
           </div>
 
           <div className="mb-8">
