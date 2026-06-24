@@ -103,3 +103,5 @@ async def websocket_updates(websocket: WebSocket):
 
     except WebSocketDisconnect:
         manager.disconnect(websocket, user_id, role)
+
+# Backend improvement part 1
